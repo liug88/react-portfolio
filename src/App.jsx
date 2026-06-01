@@ -1,4 +1,5 @@
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -24,6 +25,7 @@ const App = () => {
         <section id="contact"><Contact /></section>
       </div>
       <SpeedInsights />
+      <Analytics />
     </div>
   );
 };
