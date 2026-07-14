@@ -97,6 +97,8 @@ const Hero = () => {
               width={420}
               height={520}
               loading="eager"
+              fetchPriority="high"
+              decoding="async"
               className="h-auto w-56 object-cover sm:w-64 md:w-full md:max-w-sm"
             />
           </div>

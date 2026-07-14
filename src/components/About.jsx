@@ -27,6 +27,7 @@ const About = () => {
               width={360}
               height={440}
               loading="lazy"
+              decoding="async"
               className="h-auto w-full object-cover"
             />
           </div>

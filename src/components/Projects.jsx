@@ -1,4 +1,4 @@
-import { FaGithub, FaArrowRight } from "react-icons/fa";
+import { FaGithub } from "react-icons/fa";
 import { HiArrowTopRightOnSquare } from "react-icons/hi2";
 import { PROJECTS } from "../constants";
 import { useReveal } from "../hooks/useReveal";
@@ -79,7 +79,7 @@ const FeaturedProject = ({ project }) => {
     >
       <div className="relative overflow-hidden border-b border-line md:border-b-0 md:border-r">
         {project.image ? (
-          <img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover" loading="lazy" />
+          <img src={project.image} alt={`${project.title} preview`} className="h-full w-full object-cover" loading="lazy" decoding="async" />
         ) : (
           <ProjectPlaceholder title={project.title} />
         )}
@@ -117,6 +117,7 @@ const ProjectCard = ({ project, index }) => {
             alt={`${project.title} preview`}
             className="h-full w-full object-cover transition-transform duration-500 ease-out-expo group-hover:scale-[1.03]"
             loading="lazy"
+            decoding="async"
           />
         ) : (
           <ProjectPlaceholder title={project.title} />
