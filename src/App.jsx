@@ -6,6 +6,7 @@ import About from "./components/About";
 import Technologies from "./components/Technologies";
 import Experience from "./components/Experience";
 import Projects from "./components/Projects";
+import Leadership from "./components/Leadership";
 import Contact from "./components/Contact";
 
 const App = () => {
@@ -26,6 +27,7 @@ const App = () => {
           <section id="technologies"><Technologies /></section>
           <section id="experiences"><Experience /></section>
           <section id="projects"><Projects /></section>
+          <section id="leadership"><Leadership /></section>
           <section id="contact"><Contact /></section>
         </main>
       </div>
