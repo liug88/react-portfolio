@@ -1,8 +1,96 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+/* Display: Bricolage Grotesque · Body: Geist · Pixel accent: Silkscreen.
+   Deliberately not Inter/DM/Space Grotesk (reflex-reject faces). */
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&family=Silkscreen:wght@400;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-:root {
-    font-family: "Inter", sans-serif;
+@layer base {
+  :root {
+    /* sRGB fallbacks mirroring the OKLCH tokens in tailwind.config.js */
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+    /* A faint blue aurora anchored top-center — the signature as ambient light,
+       not the old black->purple gradient. Fixed so it stays behind content. */
+    background-image:
+      radial-gradient(60rem 40rem at 50% -10%, oklch(0.62 0.150 250 / 0.18), transparent 60%),
+      radial-gradient(50rem 30rem at 85% 5%, oklch(0.82 0.130 240 / 0.08), transparent 55%);
+    background-attachment: fixed;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: oklch(0.82 0.130 240 / 0.85);
+    color: oklch(0.17 0.020 250);
+  }
+
+  /* Visible, on-brand focus for keyboard users. */
+  :focus-visible {
+    outline: 2px solid oklch(0.86 0.140 235);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  h1, h2, h3 {
+    @apply font-display;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Reveal-on-scroll primitive. Content is fully visible by default; JS adds
+     [data-reveal] only when it can observe, and the transition plays on
+     [data-visible]. Headless renderers / no-JS keep the visible default. */
+  [data-reveal] {
+    opacity: 0;
+    transform: translateY(1.5rem);
+    transition:
+      opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: opacity, transform;
+  }
+
+  [data-reveal][data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Section rhythm: a hairline in the brand's own hue, not neutral-900. */
+  .section-line {
+    border-bottom: 1px solid oklch(0.32 0.030 250 / 0.6);
+  }
+}
+
+/* Motion is additive, never load-bearing. Reduced-motion collapses every
+   reveal to its visible end-state instantly, and stops smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

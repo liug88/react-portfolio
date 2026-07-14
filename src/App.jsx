@@ -1,5 +1,5 @@
-import { SpeedInsights } from '@vercel/speed-insights/react';
-import { Analytics } from '@vercel/analytics/react';
+import { SpeedInsights } from "@vercel/speed-insights/react";
+import { Analytics } from "@vercel/analytics/react";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -10,20 +10,26 @@ import Contact from "./components/Contact";
 
 const App = () => {
   return (
-    <div className="overflow-x-hidden text-neutral-300 antialiased selection:bg-cyan-300 selection:text-cyan-900">
-      <div className="fixed top-0 -z-10 h-full w-full">
-        <div className="absolute inset-0 -z-10 h-full w-full items-center px-5 py-24 [background:radial-gradient(125%_125%_at_50%_10%,#000_40%,#63e_100%)]"></div>
-      </div>
-      
-      <div className="container mx-auto px-8">
+    <div className="min-h-screen overflow-x-hidden bg-bg text-ink antialiased">
+      <a
+        href="#home"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-overlay focus:rounded-lg focus:bg-blue focus:px-4 focus:py-2 focus:font-medium focus:text-bg"
+      >
+        Skip to content
+      </a>
+
+      <div className="mx-auto max-w-6xl px-6 sm:px-8">
         <Navbar />
-        <section id="home"><Hero /></section>
-        <section id="about"><About /></section>
-        <section id="technologies"><Technologies /></section>
-        <section id="experiences"><Experience /></section>
-        <section id="projects"><Projects /></section>
-        <section id="contact"><Contact /></section>
+        <main>
+          <section id="home"><Hero /></section>
+          <section id="about"><About /></section>
+          <section id="technologies"><Technologies /></section>
+          <section id="experiences"><Experience /></section>
+          <section id="projects"><Projects /></section>
+          <section id="contact"><Contact /></section>
+        </main>
       </div>
+
       <SpeedInsights />
       <Analytics />
     </div>
