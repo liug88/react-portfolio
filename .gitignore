@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Impeccable skill tooling / observation log (not portfolio source)
+.impeccable/
+skill-observations/
