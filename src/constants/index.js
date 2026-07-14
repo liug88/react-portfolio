@@ -1,6 +1,24 @@
 import project3 from "../assets/projects/project-3.jpg";
 import CARPI from "../assets/projects/CARPI.png";
 
+// ---- Site config -----------------------------------------------------------
+
+export const RESUME_URL = "/Gavin_Liu_SWE_Resume.pdf";
+
+export const SOCIALS = {
+  linkedin: "https://www.linkedin.com/in/gavinliu368/",
+  github: "https://github.com/liug88",
+};
+
+export const NAV_LINKS = [
+  { to: "home", label: "Home" },
+  { to: "about", label: "About" },
+  { to: "technologies", label: "Stack" },
+  { to: "experiences", label: "Experience" },
+  { to: "projects", label: "Projects" },
+  { to: "contact", label: "Contact" },
+];
+
 
 export const HERO_CONTENT = 
 `Hi I'm Gavin Liu! 
