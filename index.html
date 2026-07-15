@@ -18,6 +18,18 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- Set the theme before paint to avoid a flash. Light is the default;
+         only an explicit stored 'dark' (or no stored pref + OS dark) opts in. -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          if (stored === "dark" || (stored === null && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+            document.documentElement.classList.add("dark");
+          }
+        } catch (e) {}
+      })();
+    </script>
     <script type="module" src="/src/main.jsx"></script>
   </body>
 </html>

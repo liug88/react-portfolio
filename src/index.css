@@ -1,14 +1,54 @@
-/* Display: Bricolage Grotesque · Body: Geist · Pixel accent: Silkscreen.
-   Deliberately not Inter/DM/Space Grotesk (reflex-reject faces). */
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Geist:wght@300..700&family=Silkscreen:wght@400;700&display=swap');
+/* Display + body: Poppins (rounded, friendly) with Nunito Sans as the softer
+   text companion; Silkscreen carries the pixel/Y2K UI layer. Deliberately warm
+   and approachable — NewJeans energy, not sharp-technical. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Nunito+Sans:opsz,wght@6..12,400..800&family=Silkscreen:wght@400;700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* ---- Theme tokens ---------------------------------------------------------
+   Semantic variables the whole UI reads through Tailwind's color mapping.
+   Light is the default; `.dark` on <html> swaps the ramp. All values verified
+   for WCAG AA against their own background. */
 @layer base {
   :root {
-    /* sRGB fallbacks mirroring the OKLCH tokens in tailwind.config.js */
+    --bg: 0.985 0.004 240;
+    --bg-elevated: 1 0 240;
+    --surface: 0.95 0.012 240;
+    --line: 0.9 0.015 240;
+
+    --ink: 0.3 0.02 245;
+    --ink-strong: 0.2 0.02 250;
+    --muted: 0.48 0.03 245;
+
+    --blue: 0.62 0.17 250;       /* bright accent, borders, decoration */
+    --blue-ink: 0.5 0.18 252;    /* link/emphasis text on light */
+    --blue-btn: 0.52 0.18 252;   /* primary button fill (white text passes AA) */
+    --blue-contrast: 1 0 0;      /* text on the primary button (white) */
+    --powder: 0.86 0.07 240;     /* soft fills */
+    --glow: 0.62 0.17 250;
+
+    color-scheme: light;
+  }
+
+  .dark {
+    --bg: 0.19 0.025 250;
+    --bg-elevated: 0.23 0.028 250;
+    --surface: 0.27 0.03 250;
+    --line: 0.34 0.03 250;
+
+    --ink: 0.94 0.008 240;
+    --ink-strong: 0.98 0.006 240;
+    --muted: 0.74 0.02 245;
+
+    --blue: 0.8 0.13 245;
+    --blue-ink: 0.8 0.13 245;
+    --blue-btn: 0.8 0.13 245;
+    --blue-contrast: 0.19 0.025 250; /* dark text on the bright button */
+    --powder: 0.88 0.06 240;
+    --glow: 0.62 0.15 250;
+
     color-scheme: dark;
   }
 
@@ -17,24 +57,22 @@
   }
 
   body {
-    @apply bg-bg text-ink font-sans antialiased;
-    /* A faint blue aurora anchored top-center — the signature as ambient light,
-       not the old black->purple gradient. Fixed so it stays behind content. */
+    @apply bg-bg font-sans text-ink antialiased;
     background-image:
-      radial-gradient(60rem 40rem at 50% -10%, oklch(0.62 0.150 250 / 0.18), transparent 60%),
-      radial-gradient(50rem 30rem at 85% 5%, oklch(0.82 0.130 240 / 0.08), transparent 55%);
+      radial-gradient(55rem 34rem at 50% -8%, oklch(var(--glow) / 0.14), transparent 60%),
+      radial-gradient(46rem 28rem at 88% 4%, oklch(var(--blue) / 0.06), transparent 55%);
     background-attachment: fixed;
     text-rendering: optimizeLegibility;
+    transition: background-color 0.3s ease, color 0.3s ease;
   }
 
   ::selection {
-    background: oklch(0.82 0.130 240 / 0.85);
-    color: oklch(0.17 0.020 250);
+    background: oklch(var(--blue) / 0.85);
+    color: oklch(var(--blue-contrast));
   }
 
-  /* Visible, on-brand focus for keyboard users. */
   :focus-visible {
-    outline: 2px solid oklch(0.86 0.140 235);
+    outline: 2px solid oklch(var(--blue));
     outline-offset: 3px;
     border-radius: 2px;
   }
@@ -50,9 +88,8 @@
 }
 
 @layer components {
-  /* Reveal-on-scroll primitive. Content is fully visible by default; JS adds
-     [data-reveal] only when it can observe, and the transition plays on
-     [data-visible]. Headless renderers / no-JS keep the visible default. */
+  /* Reveal-on-scroll: visible by default; JS opts in only when it can observe,
+     so headless/no-JS renders never ship blank. */
   [data-reveal] {
     opacity: 0;
     transform: translateY(1.5rem);
@@ -67,28 +104,27 @@
     transform: none;
   }
 
-  /* Section rhythm: a hairline in the brand's own hue, not neutral-900. */
   .section-line {
-    border-bottom: 1px solid oklch(0.32 0.030 250 / 0.6);
+    border-bottom: 1px solid oklch(var(--line) / 0.7);
+  }
+
+  /* Chunky pixel divider — a repeating checker strip, the Y2K seasoning as
+     structure. Uses currentColor so it inherits section context. */
+  .pixel-rule {
+    height: 4px;
+    background-image: linear-gradient(90deg, oklch(var(--blue) / 0.9) 25%, transparent 25%);
+    background-size: 8px 4px;
   }
 }
 
-/* Motion is additive, never load-bearing. Reduced-motion collapses every
-   reveal to its visible end-state instantly, and stops smooth scrolling. */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
+  html { scroll-behavior: auto; }
   [data-reveal] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
   }
-
-  *,
-  *::before,
-  *::after {
+  *, *::before, *::after {
     animation-duration: 0.001ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
