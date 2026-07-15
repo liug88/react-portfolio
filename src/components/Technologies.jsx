@@ -11,12 +11,12 @@ const StackGroup = ({ group, items, index }) => {
       style={{ transitionDelay: `${index * 80}ms` }}
       className="grid gap-4 border-t border-line/60 py-6 md:grid-cols-[200px_1fr] md:items-baseline md:gap-8"
     >
-      <h3 className="font-pixel text-sm text-blue-powder">{group}</h3>
+      <h3 className="font-pixel text-sm text-blue-ink">{group}</h3>
       <ul className="flex flex-wrap gap-2.5">
         {items.map((item) => (
           <li
             key={item}
-            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-ink transition-colors duration-300 hover:border-blue/60 hover:text-blue"
+            className="rounded-lg border border-line bg-surface px-3 py-1.5 text-sm text-ink transition-colors duration-300 hover:border-blue hover:text-blue-ink"
           >
             {item}
           </li>

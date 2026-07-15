@@ -37,7 +37,7 @@ const ProjectLinks = ({ demo, repo }) => {
           href={demo}
           target="_blank"
           rel="noopener noreferrer"
-          className="group inline-flex items-center gap-2 rounded-lg bg-blue px-4 py-2 text-sm font-semibold text-bg transition-all duration-300 ease-out-expo hover:shadow-glow"
+          className="group inline-flex items-center gap-2 rounded-lg bg-blue-btn px-4 py-2 text-sm font-semibold text-blue-contrast transition-all duration-300 ease-out-expo hover:shadow-glow"
         >
           Try the live demo
           <HiArrowTopRightOnSquare className="text-sm" />
@@ -61,7 +61,7 @@ const ProjectLinks = ({ demo, repo }) => {
 const TechRow = ({ technologies }) => (
   <div className="mt-4 flex flex-wrap gap-2">
     {technologies.map((tech) => (
-      <span key={tech} className="rounded-md bg-surface px-2 py-1 text-xs font-medium text-blue-powder">
+      <span key={tech} className="rounded-md bg-surface px-2 py-1 font-pixel text-[10px] text-blue-ink">
         {tech}
       </span>
     ))}
@@ -83,7 +83,7 @@ const FeaturedProject = ({ project }) => {
         ) : (
           <ProjectPlaceholder title={project.title} />
         )}
-        <span className="absolute left-4 top-4 rounded-full bg-blue px-2.5 py-1 font-pixel text-[10px] uppercase text-bg">
+        <span className="absolute left-4 top-4 rounded-full bg-blue-btn px-2.5 py-1 font-pixel text-[10px] uppercase text-blue-contrast">
           Featured
         </span>
       </div>

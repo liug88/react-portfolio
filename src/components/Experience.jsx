@@ -30,9 +30,9 @@ const ExperienceRow = ({ exp, index, isLast }) => {
           <BrandMark logo={exp.logo} name={exp.company} />
           <div>
             <h3 className="font-display text-xl font-semibold text-ink-strong">{exp.role}</h3>
-            <p className="text-sm text-blue">
+            <p className="text-sm font-semibold text-blue-ink">
               {exp.company}
-              {exp.location && <span className="text-muted"> · {exp.location}</span>}
+              {exp.location && <span className="font-normal text-muted"> · {exp.location}</span>}
             </p>
           </div>
         </div>
@@ -41,7 +41,7 @@ const ExperienceRow = ({ exp, index, isLast }) => {
 
         <div className="mt-4 flex flex-wrap gap-2">
           {exp.technologies.map((tech) => (
-            <span key={tech} className="rounded-md bg-surface px-2 py-1 text-xs font-medium text-blue-powder">
+            <span key={tech} className="rounded-md bg-surface px-2 py-1 font-pixel text-[10px] text-blue-ink">
               {tech}
             </span>
           ))}
@@ -52,7 +52,7 @@ const ExperienceRow = ({ exp, index, isLast }) => {
             href={exp.live}
             target="_blank"
             rel="noopener noreferrer"
-            className="group mt-4 inline-flex items-center gap-1.5 text-sm font-medium text-blue underline-offset-4 hover:underline"
+            className="group mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-ink underline-offset-4 hover:underline"
           >
             View the site I built
             <FaArrowRight className="text-xs transition-transform duration-300 ease-out-expo group-hover:translate-x-1" />

@@ -45,7 +45,7 @@ const BrandMark = ({ logo, name, size = 44 }) => {
 
   return (
     <span
-      className="flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface font-pixel text-blue-powder"
+      className="flex shrink-0 items-center justify-center rounded-xl border border-line bg-surface font-pixel text-blue-ink"
       style={{ width: size, height: size, fontSize: Math.round(size * 0.3) }}
       aria-label={`${name} logo`}
       role="img"

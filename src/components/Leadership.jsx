@@ -20,7 +20,7 @@ const Leadership = () => {
             className="flex items-baseline justify-between gap-4 border-b border-line/60 py-4"
           >
             <span className="font-display text-lg text-ink-strong">{l.org}</span>
-            <span className="text-right text-sm text-blue-powder">{l.role}</span>
+            <span className="text-right font-pixel text-[11px] text-blue-ink">{l.role}</span>
           </li>
         ))}
       </ul>

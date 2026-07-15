@@ -4,40 +4,34 @@ import { useReveal } from "../hooks/useReveal";
 import SectionHeading from "./SectionHeading";
 
 const About = () => {
-  const [imgRef, imgVisible] = useReveal();
-  const [textRef, textVisible] = useReveal();
+  const [ref, visible] = useReveal();
   const paragraphs = ABOUT_TEXT.split("\n\n");
 
   return (
     <div className="section-line py-20 md:py-28">
-      <SectionHeading lead="A little background" title="About me" />
+      <SectionHeading lead="Who I am" title="A bit about me" />
 
-      <div className="mt-12 grid gap-10 md:grid-cols-[0.8fr_1.2fr] md:gap-14">
+      <div className="mt-12 grid items-start gap-10 md:grid-cols-[300px_1fr] md:gap-16">
         <div
-          ref={imgRef}
-          data-visible={imgVisible}
-          className="relative mx-auto w-full max-w-xs md:mx-0"
+          ref={ref}
+          data-visible={visible}
+          className="mx-auto w-full max-w-[300px] md:mx-0 md:sticky md:top-28"
         >
-          {/* A blue frame offset behind the photo — quiet Y2K structure. */}
-          <div className="absolute inset-0 -translate-x-3 translate-y-3 rounded-2xl border border-blue/40" aria-hidden="true" />
-          <div className="relative overflow-hidden rounded-2xl border border-line">
+          <div className="overflow-hidden rounded-card border-2 border-line shadow-soft">
             <img
               src={aboutImg}
               alt="Gavin Liu"
-              width={360}
-              height={440}
+              width={300}
+              height={360}
               loading="lazy"
               decoding="async"
               className="h-auto w-full object-cover"
             />
           </div>
+          <div className="pixel-rule mt-4 w-2/3" aria-hidden="true" />
         </div>
 
-        <div
-          ref={textRef}
-          data-visible={textVisible}
-          className="max-w-prose space-y-5 text-base leading-relaxed text-muted transition-[opacity,transform] delay-100 sm:text-lg"
-        >
+        <div className="max-w-prose space-y-5 text-base leading-relaxed text-muted sm:text-lg">
           {paragraphs.map((para, i) => (
             <p key={i}>{para}</p>
           ))}
