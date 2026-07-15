@@ -13,9 +13,9 @@ export const SOCIALS = {
 
 export const NAV_LINKS = [
   { to: "home", label: "Home" },
+  { to: "experiences", label: "Experience" },
   { to: "about", label: "About" },
   { to: "technologies", label: "Stack" },
-  { to: "experiences", label: "Experience" },
   { to: "projects", label: "Projects" },
   { to: "contact", label: "Contact" },
 ];
@@ -24,18 +24,25 @@ export const NAV_LINKS = [
 
 export const HERO = {
   name: "Gavin Liu",
-  // Lead with the work; the range is the story.
-  tagline: "I build production software across the full stack.",
+  // TODO(gavin): replace tagline + blurb with your own words. These are
+  // placeholders — write like you're talking to someone at a career fair.
+  tagline: "CS student who likes shipping things that actually get used.",
   blurb:
-    "Computer Science at Rensselaer Polytechnic Institute — B.S. 2026, M.S. 2027. Three years of shipping real work at real companies, from AI cost-routing infrastructure to campaign systems handling ten thousand concurrent workloads. I pick up an unfamiliar stack fast and deliver with it.",
-  availability: "Open to Summer 2026 internships, new-grad, and contract roles",
+    "I'm a CS student at RPI (B.S. 2026, M.S. 2027) who's spent the last few summers building real software at real companies — AI cost-routing, campaign systems, data pipelines. I'm happiest picking up a new stack and figuring out how to make it work. Outside of that: volleyball, ramen, and way too many hours in video games.",
+  availability: "Open to Summer 2026 internships, new-grad & contract roles",
 };
 
 // ---- About -----------------------------------------------------------------
 
-export const ABOUT_TEXT = `I grew up in Apple Valley, California — a third of the way between Los Angeles and Las Vegas — and I'm half Taiwanese and Hong Kongese, fluent in English and conversational in Mandarin. My path into software started with a plain curiosity about how things work, and it's turned into something I chase constantly: the pull of learning a new stack, shipping something real, and watching people actually use it.
+// TODO(gavin): rewrite in your own words — this is a placeholder. Paragraphs
+// split on blank lines. Tell your real story: where you're from, how you got
+// into CS, what you're into. Rough is fine; I'll tidy grammar without flattening
+// your voice.
+export const ABOUT_TEXT = `I grew up in Apple Valley, California — about a third of the way from LA to Vegas. I'm half Taiwanese and Hong Kongese, and I speak English plus enough Mandarin to hold a conversation.
 
-I move fast between problems and languages — TypeScript one week, Python and FastAPI the next — and I like the messy, collaborative middle of building where requirements are still forming. Outside of code you'll find me playing volleyball or basketball, deep in a video game, or working through a very wide range of music.`;
+I got into CS the way a lot of people do: I wanted to know how things worked, started taking them apart, and never really stopped. These days that curiosity mostly looks like jumping between languages — TypeScript one week, Python the next — and trying to build things people actually use.
+
+When I'm not coding, you'll find me playing volleyball or basketball, grinding a video game, or listening to a genuinely chaotic range of music.`;
 
 // ---- Experience ------------------------------------------------------------
 // Ordered newest-first so the arc of widening responsibility reads top-down.
